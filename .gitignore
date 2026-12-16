@@ -1,0 +1,12 @@
+.env
+backups/*
+!backups/.gitkeep
+**/target/
+**/logs/
+**/node_modules/
+**/dist/
+.idea/
+*.iml
+.vscode/
+exports/*
+!exports/.gitkeep
