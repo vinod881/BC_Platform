@@ -32,6 +32,7 @@ SET @admin1 = (SELECT id FROM admins WHERE username = 'demo');
 SET @admin2 = (SELECT id FROM admins WHERE username = 'partner');
 SET @m0 = CAST(DATE_FORMAT(CURDATE() - INTERVAL 3 MONTH, '%Y-%m-01') AS DATE);   -- first month of the running group
 
+UPDATE settings SET setting_value = 'false', updated_at = UTC_TIMESTAMP(6) WHERE setting_key IN ('backup.auto.enabled', 'reminders.enabled');
 UPDATE settings SET setting_value = 'BC Manager Demo', updated_at = UTC_TIMESTAMP(6) WHERE setting_key = 'organization.name';
 
 -- Group 1: running, 12 seats x 5,000, month 4 of 12 (3 months locked and paid, current month part-paid)
