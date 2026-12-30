@@ -10,3 +10,9 @@ backups/*
 .vscode/
 exports/*
 !exports/.gitkeep
+
+start-*.cmd
+stop-all.cmd
+
+# production secrets
+.env.production

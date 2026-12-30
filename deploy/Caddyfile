@@ -1,0 +1,17 @@
+# Public HTTPS entry point for the API. Caddy gets and renews the certificate by itself.
+# {$API_DOMAIN} comes from .env.production, e.g. api.203-0-113-10.sslip.io
+{$API_DOMAIN} {
+	encode gzip
+	# Only the API and the health check are reachable from the internet.
+	@api path /api/* /actuator/health
+	handle @api {
+		reverse_proxy backend:8080
+	}
+	handle {
+		respond "Not found" 404
+	}
+	header {
+		X-Content-Type-Options nosniff
+		-Server
+	}
+}
